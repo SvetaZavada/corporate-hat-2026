@@ -16,13 +16,12 @@ header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:s
 #reshuffle{opacity:.24;font-family:Caveat,Manrope,Arial,sans-serif;font-size:1.8cqw;font-weight:600;line-height:1.05}
 .countChips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--scene)}
 .siteBrand{display:flex;align-items:center;gap:.65cqw;color:var(--ink)}
-.siteWordmark{display:grid;gap:.3cqh;text-align:left;white-space:nowrap;line-height:1.04}
+.siteWordmark{text-align:left;white-space:nowrap;line-height:1.04}
 .siteWordmark strong{font-size:clamp(9px,1.45cqw,26px);font-weight:800;letter-spacing:.025em}
-.siteWordmark span{font-size:clamp(7px,.82cqw,15px);font-weight:800;letter-spacing:.08em;color:#87e398}
 .platypusLogo{display:block;width:2.55cqw;aspect-ratio:65/82;background:url("platypus-card-back.webp") 60% 43.8% / 646% auto no-repeat;clip-path:polygon(2% 20%,9% 15%,17% 15%,18% 10%,23% 5%,32% 1%,45% 0,58% 3%,68% 7%,73% 10%,76% 10%,83% 14%,82% 19%,89% 24%,93% 33%,94% 48%,91% 55%,94% 61%,93% 70%,97% 74%,96% 83%,89% 89%,76% 93%,49% 94%,35% 93%,22% 99%,12% 100%,5% 96%,3% 89%,7% 81%,12% 75%,10% 64%,14% 55%,19% 46%,19% 35%,22% 28%,16% 28%,9% 29%,3% 26%)}
 </style></head>
 <body><div id="frame"><div id="confetti" aria-hidden="true"></div>
-<header><div class="siteBrand"><span class="platypusLogo" aria-hidden="true"></span><div class="siteWordmark"><strong>ШЛЯПА ПРОЕКТНОГО</strong><span>НОВОГОДНЯЯ ИГРА</span></div></div><nav><button id="restart" class="quiet" hidden>Начать заново</button><button id="full" class="quiet" title="Полноэкранный режим">⛶</button></nav></header>
+<header><div class="siteBrand"><span class="platypusLogo" aria-hidden="true"></span><div class="siteWordmark"><strong>ШЛЯПА ПРОЕКТНОГО</strong></div></div><nav><button id="restart" class="quiet" hidden>Начать заново</button><button id="full" class="quiet" title="Полноэкранный режим">⛶</button></nav></header>
 <main>
 <section id="setup"><h1 class="setupTitle">Настройка игры</h1><div class="setupFields"><fieldset class="teamCount"><legend>Количество команд</legend><div class="countChips" id="count"><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button></div></fieldset><div class="nameGrid" id="names"></div></div><div class="actions setupActions"><button id="newGame">Начать игру</button><button id="resume" class="secondary" hidden>Продолжить игру</button></div></section>
 <section id="round" hidden><p id="roundNumber" class="kicker"></p><img class="roundCover" id="roundCover" src="round-orcs.webp" alt="Мем с орками"><h1 class="roundTitle" id="roundTitle"></h1><p class="sub smallrule" id="roundRules"></p><p class="sub smallrule" id="reshuffle" hidden>Верните все карточки в шляпу и перемешайте.</p><div class="actions"><button id="roundStart" class="primary">Начать раунд</button></div></section>
