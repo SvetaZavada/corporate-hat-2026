@@ -10,7 +10,6 @@ header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:s
 #frame{isolation:isolate}#confetti{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.confettiPiece{position:absolute;bottom:0;width:clamp(5px,.8cqw,15px);height:clamp(6px,1.15cqw,21px)}
 #scoring,#finished{justify-content:safe center;overflow:auto}#scoreForm{width:min(68cqw,100%);display:grid;gap:1.15cqh}.scoreRow{display:grid;grid-template-columns:minmax(0,1fr) 12cqw;gap:2cqw;align-items:center;text-align:left}.scoreRow label{overflow-wrap:anywhere;font-weight:700;font-size:2cqw}.scoreRow input{width:100%;text-align:center;padding:.3em .35em;font-variant-numeric:tabular-nums}#finished .finishTitle{font-size:3.4cqw}.resultsTable{border-collapse:collapse;width:min(92cqw,100%);font-size:2.5cqw;font-variant-numeric:tabular-nums;table-layout:fixed}.resultsTable td,.resultsTable th{padding:.9cqh .55cqw;border-bottom:1px solid var(--line)}.resultsTable thead th{background:var(--surface);font-size:1.65cqw}.resultsTable th:nth-child(2){width:34%;text-align:left;overflow-wrap:anywhere}.resultsTable th:first-child{width:11%}.resultsTable strong,.resultsTable td:last-child{font-size:1.13em;font-weight:800}.resultsTable tr>:last-child{color:#ffd16e}.resultsTable tbody tr:first-child{background:#302638}
 .bananaTrio{display:flex;align-items:flex-end;justify-content:center;gap:.45cqw;max-width:100%}.bananaDance{display:block;width:auto;height:56cqh;object-fit:contain}.bananaSide{height:46cqh}.bananaLeft{transform:scaleX(-1)}
-#previewNav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px 8px 0 0;font:500 14px Manrope,Arial,sans-serif}#previewNav summary{cursor:pointer;padding:.5em .8em}#previewLinks{display:flex;flex-wrap:wrap;gap:.35em;padding:.35em .7em .7em}#previewLinks button{padding:.35em .65em}
 @media(max-aspect-ratio:4/5){body{align-items:center}#frame{min-height:0}}
 #newGame,#roundStart,#start{background:#87e398;border-color:#87e398;color:#14251a}
 .roundCover{display:block;width:auto;height:44cqh;max-width:84cqw;object-fit:contain;flex-shrink:0;border-radius:8px}
@@ -30,21 +29,6 @@ header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:s
 <section id="reveal" hidden><h1>ИГРА ОКОНЧЕНА!</h1><div id="bananaTrio" class="bananaTrio" role="img" aria-label="Три танцующих банана"><img class="bananaDance bananaSide bananaLeft" data-dance="dancing-banana-left.webp" alt=""><img class="bananaDance" data-dance="dancing-banana.webp" alt=""><img class="bananaDance bananaSide" data-dance="dancing-banana-right.webp" alt=""></div><div class="actions"><button id="showResults" class="primary">Показать итоги</button></div></section>
 <section id="finished" hidden><h1 class="finishTitle">ИГРА ОКОНЧЕНА!</h1><table class="resultsTable" aria-label="Итоги игры"><thead><tr><th scope="col">Место</th><th scope="col">Команда</th><th scope="col">Раунд 1</th><th scope="col">Раунд 2</th><th scope="col">Раунд 3</th><th scope="col">Итого</th></tr></thead><tbody id="results"></tbody></table><p id="partialResults" class="sub" hidden>Тире отмечает раунд без записанных баллов.</p><div class="actions"><button id="again">Новая игра</button></div></section>
 </main></div>
-<details id="previewNav"><summary>Навигация по экранам</summary><div id="previewLinks">
-<button class="secondary" data-screen="setup">Настройка</button>
-<button class="secondary" data-screen="round" data-round="0">Раунд 1</button>
-<button class="secondary" data-screen="round" data-round="1">Раунд 2</button>
-<button class="secondary" data-screen="round" data-round="2">Раунд 3</button>
-<button class="secondary" data-screen="ready">Ваш ход</button>
-<button class="secondary" data-screen="countdown">Отсчёт</button>
-<button class="secondary" data-screen="running">Таймер</button>
-<button class="secondary" data-screen="paused">Пауза</button>
-<button class="secondary" data-screen="all">Угадывают все</button>
-<button class="secondary" data-screen="scoring">Подсчёт</button>
-<button class="secondary" data-screen="reveal">Банан</button>
-<button class="secondary" data-screen="finished">Итоги</button>
-<button id="exitPreview" hidden>Вернуться к игре</button>
-</div></details>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -108,7 +92,6 @@ if(state){
 let draft=read(DRAFT);if(!draft||!Array.isArray(draft.names)||!Number.isInteger(draft.count)||draft.count<2||draft.count>6)draft={count:state?state.names.length:4,names:state?[...state.names]:[]};
 let screen="setup",audio=null,lastSecond=61;
 let countdownDeadline=0;
-let previewing=false;
 let lastCountdownNumber=0;
 function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume().catch(()=>{})}catch(e){}}
 function beep(freq=880,len=.09,delay=0){if(!audio||audio.state!=="running")return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.17,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+len+.01)}
@@ -452,60 +435,7 @@ $("restart").onclick=()=>{
 $("showResults").onclick=()=>act("showResults");
 $("again").onclick=showSetup;
 $("full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})};
-setInterval(()=>{if(previewing||screen!=="game"||!state)return;if(countdownDeadline){updateCountdown();return}if(state.phase!=="running")return;const ms=left(state,Date.now()),sec=Math.ceil(ms/1000);if(!ms){act("tick");return}if(sec!==lastSecond){lastSecond=sec;if(sec<=5)beep(1000,.1)}render()},80);
-document.addEventListener("keydown",e=>{if(previewing||e.repeat||e.ctrlKey||e.altKey||e.metaKey||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;if(e.code==="KeyF"){e.preventDefault();$("full").click()}else if(e.code==="Space"&&screen==="game"){const target={round:"roundStart",ready:"start",running:"pause",paused:"pause"}[state.phase];if(target){e.preventDefault();$(target).click()}}});
-function previewScreen(phase,round){
- const active={state,screen,countdownDeadline};
- previewing=true;
- $("exitPreview").hidden=false;
- $("frame").inert=true;
- $("previewNav").open=false;
- countdownDeadline=0;
- if(phase==="setup"){
-  SECTIONS.forEach(id=>$(id).hidden=id!=="setup");
-  setBananaDance(false);
-  $("restart").hidden=true;
- }else{
-  const names=active.state?.names??Array.from({length:draft.count},(_,i)=>
-   (draft.names[i]||"").trim()||"Команда "+(i+1));
-  state=fresh(names);
-  state.round=round;
-  state.phase=phase;
-  state.deadline=Date.now()+DURATION;
-  if(phase==="finished"){
-   state.scores=active.state?.phase==="finished"?active.state.scores:
-    state.scores.map((scores,index)=>scores.map((_,team)=>Math.max(0,8+index-team)));
-  }
-  if(phase==="countdown"){
-   countdownDeadline=performance.now()+3000;
-   $("countdownNumber").textContent=3;
-  }
-  screen="game";
-  render();
- }
- state=active.state;
- screen=active.screen;
- countdownDeadline=active.countdownDeadline;
- $("previewNav").querySelector("summary").focus();
-}
-$("previewLinks").onclick=event=>{
- const button=event.target.closest("[data-screen]");
- if(button)previewScreen(button.dataset.screen,Number(button.dataset.round??state?.round??0));
-};
-$("exitPreview").onclick=()=>{
- previewing=false;
- $("frame").inert=false;
- $("exitPreview").hidden=true;
- $("previewNav").open=false;
- if(screen==="setup")showSetup();
- else{
-  render();
-  if(countdownDeadline){
-   lastCountdownNumber=0;
-   updateCountdown();
-  }
- }
- $("previewNav").querySelector("summary").focus();
-};
+setInterval(()=>{if(screen!=="game"||!state)return;if(countdownDeadline){updateCountdown();return}if(state.phase!=="running")return;const ms=left(state,Date.now()),sec=Math.ceil(ms/1000);if(!ms){act("tick");return}if(sec!==lastSecond){lastSecond=sec;if(sec<=5)beep(1000,.1)}render()},80);
+document.addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;if(e.code==="KeyF"){e.preventDefault();$("full").click()}else if(e.code==="Space"&&screen==="game"){const target={round:"roundStart",ready:"start",running:"pause",paused:"pause"}[state.phase];if(target){e.preventDefault();$(target).click()}}});
 showSetup();
 </script></body></html>
