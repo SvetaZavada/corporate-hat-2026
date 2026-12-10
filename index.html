@@ -1,29 +1,67 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Шляпа — прототип 0.2</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ШЛЯПА ПРОЕКТНОГО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Manrope:wght@500..800&amp;display=swap">
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#151515;color:#f5f5f5} body{margin:0;min-height:100dvh;display:grid;place-items:center} button,input,select{font:inherit}button{cursor:pointer;border:1px solid #737373;border-radius:8px;background:#ededed;color:#171717;font-weight:700;padding:.65em 1.2em;line-height:1.15}button.secondary{background:#272727;color:#eee;border-color:#595959}button.quiet{background:transparent;color:#aaa;border:1px solid #444;font-weight:400;padding:.45em .75em}button:hover{filter:brightness(.85)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b5caff;outline-offset:3px}input,select{color:#eee;background:#262626;border:1px solid #646464;border-radius:8px;padding:.65em .8em;min-width:0} [hidden]{display:none!important}
-#frame{width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);position:relative;container-type:size;background:#1e1e1e;display:flex;flex-direction:column;overflow:hidden;font-size:clamp(12px,1.65cqw,28px)}
-header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;gap:1em;font-size:1.05cqw;color:#b1b1b1}header .brand{font-weight:800;letter-spacing:.1em}nav{display:flex;gap:.45em;align-items:center}main{flex:1;min-height:0;display:flex;flex-direction:column}section{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2cqh 4cqw 3cqh;gap:2.1cqh}h1,h2,p{margin:0}h1{font-size:5.2cqw;line-height:1.03;max-width:100%;overflow-wrap:anywhere}h2{font-size:3.3cqw;line-height:1.08;overflow-wrap:anywhere}.kicker{color:#b4b4b4;letter-spacing:.1em;font-weight:700;font-size:1.55cqw;text-transform:uppercase}.sub{color:#bfbfbf;font-size:1.6cqw;line-height:1.35;max-width:75cqw}.placeholder{width:53cqw;height:34cqh;background:#303030;border:2px dashed #646464;display:grid;place-items:center;color:#aaa;font-size:1.4cqw;flex-shrink:0;border-radius:8px}.actions{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:wrap;font-size:1.65cqw;margin-top:1cqh}.actions button{min-width:13cqw}.primary{font-size:2cqw}.roundTitle{font-size:4.7cqw}.readyTeam{font-size:clamp(20px,7cqw,120px);max-width:90cqw;overflow-wrap:anywhere}.readyTeam.long{font-size:4.3cqw}.timerTeam{font-size:3.9cqw;max-width:92cqw;overflow-wrap:anywhere}.timerTeam.long{font-size:2.7cqw}.timer{font-size:24cqw;line-height:.95;letter-spacing:-.065em;font-weight:900;font-variant-numeric:tabular-nums}.track{height:1.55cqh;width:69cqw;background:#414141;border-radius:99px;overflow:hidden}.track span{height:100%;display:block;background:#e6e6e6;width:100%;transition:width .1s linear}.warning{color:#ff5555;animation:flash .65s steps(2,start) infinite}.track.warningTrack span{background:#ff5555}@keyframes flash{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.warning{animation:none}}.allTitle{font-size:8.2cqw;line-height:.95}.allLabel{font-size:3.5cqw;color:#ff7373;font-weight:800}.setupFields{width:56cqw;display:grid;gap:1.2cqh;text-align:left}.setupFields label{display:grid;gap:.5cqh;color:#c6c6c6;font-size:1.3cqw}.nameGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2cqh 1.1cqw}.nameGrid input{width:100%;font-size:1.45cqw}.setupFields select{width:100%;font-size:1.45cqw}.note{font-size:1.1cqw;color:#aaa;min-height:1.5em}.setupTitle{font-size:5cqw}.paused{color:#bdbdbd;font-weight:700;letter-spacing:.15em;font-size:1.4cqw;min-height:1.5em}.muted{color:#aaa}.footerHint{font-size:1.1cqw;color:#999}.setupActions{margin:0}.setupActions button{font-size:1.6cqw}.smallrule{font-size:1.4cqw}
+*{box-sizing:border-box} :root{--timer-red:#ff5555;--scene:#191622;--surface:#282232;--accent:#bca5ff;--ink:#f6f2fc;--muted-ink:#c4bccc;--line:#574d66;color-scheme:dark;font-family:Manrope,Arial,sans-serif;background:#120f1a;color:var(--ink);font-weight:500} body{margin:0;min-height:100dvh;display:grid;place-items:center} button,input{font:inherit}button{cursor:pointer;border:1px solid #737373;border-radius:8px;background:#ededed;color:#171717;font-weight:700;padding:.65em 1.2em;line-height:1.15}button.secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}button.quiet{background:transparent;color:#aaa;border:1px solid #444;font-weight:400;padding:.45em .75em}button:hover{filter:brightness(.85)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}input{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.65em .8em;min-width:0} [hidden]{display:none!important}
+#frame{width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);position:relative;container-type:size;background:var(--scene);display:flex;flex-direction:column;overflow:hidden;font-size:clamp(12px,1.65cqw,28px)}
+header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;gap:1em;font-size:1.05cqw;color:#b1b1b1}header .brand{font-weight:800;letter-spacing:.1em}nav{display:flex;gap:.45em;align-items:center}main{flex:1;min-height:0;display:flex;flex-direction:column}section{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2cqh 4cqw 3cqh;gap:2.1cqh}h1,h2,p{margin:0}h1,h2{font-weight:800}h1{font-size:5.2cqw;line-height:1.03;max-width:100%;overflow-wrap:anywhere}h2{font-size:3.3cqw;line-height:1.08;overflow-wrap:anywhere}.kicker{color:var(--accent);letter-spacing:.1em;font-weight:700;font-size:1.55cqw;text-transform:uppercase}.sub{color:var(--muted-ink);font-size:1.6cqw;line-height:1.35;max-width:75cqw}.placeholder{width:53cqw;height:34cqh;background:#303030;border:2px dashed #646464;display:grid;place-items:center;color:#aaa;font-size:1.4cqw;flex-shrink:0;border-radius:8px}.actions{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:wrap;font-size:1.65cqw;margin-top:1cqh}.actions button{min-width:13cqw}.primary{font-size:2cqw}.roundTitle{font-size:4.7cqw}.readyTeam{font-size:clamp(20px,7cqw,120px);max-width:90cqw;overflow-wrap:anywhere}.readyTeam.long{font-size:4.3cqw}.timerTeam{font-size:3.9cqw;max-width:92cqw;overflow-wrap:anywhere}.timerTeam.long{font-size:2.7cqw}.timer{font-size:24cqw;line-height:.95;letter-spacing:-.065em;font-weight:800;font-variant-numeric:tabular-nums}.track{height:1.55cqh;width:69cqw;background:#414141;border-radius:99px;overflow:hidden}.track span{height:100%;display:block;background:#e6e6e6;width:100%;transition:width .1s linear}.warning{color:var(--timer-red);animation:flash .65s steps(2,start) infinite}.track.warningTrack span{background:var(--timer-red)}@keyframes flash{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.warning{animation:none}}.allTitle{font-size:8.2cqw;line-height:.95}.allLabel{font-size:3.5cqw;color:#ff7373;font-weight:800}#setup{justify-content:safe center;overflow:auto}.setupFields{width:56cqw;display:grid;gap:1.55cqh;text-align:left}.teamCount{padding:0;margin:0;border:0;min-width:0}.teamCount legend{padding:0;color:#c6c6c6;font-size:1.3cqw;margin-bottom:.65cqh}.countChips{display:flex;gap:.65cqw}.countChips button{min-width:4cqw;padding:.36em .75em;font-size:1.45cqw}.countChips button[aria-pressed="false"]{background:var(--surface);color:var(--ink);border-color:var(--line)}.nameGrid{display:grid;gap:.7cqh}.nameRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65cqw}.nameRow button{padding:.35em .65em;line-height:1}.nameGrid input{width:100%;font-size:1.45cqw;padding:.43em .8em}.countdownNumber{letter-spacing:0}.setupTitle{font-size:5cqw}#pause{display:inline-flex;align-items:center;justify-content:center;gap:.45em}.pauseIcon{display:inline-block;width:.58em;height:.7em;border-inline:.16em solid currentColor}.playIcon{display:inline-block;width:0;height:0;border-block:.35em solid transparent;border-left:.53em solid currentColor}.paused{color:#bdbdbd;font-weight:700;letter-spacing:.15em;font-size:1.4cqw;min-height:1.5em}.muted{color:#aaa}.footerHint{font-size:1.1cqw;color:#999}.setupActions{margin:2cqh 0 0}.setupActions button{font-size:1.6cqw}.smallrule{font-size:1.4cqw}
+#frame{isolation:isolate}#confetti{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.confettiPiece{position:absolute;bottom:0;width:clamp(5px,.8cqw,15px);height:clamp(6px,1.15cqw,21px)}
+#scoring,#finished{justify-content:safe center;overflow:auto}#scoreForm{width:min(68cqw,100%);display:grid;gap:1.15cqh}.scoreRow{display:grid;grid-template-columns:minmax(0,1fr) 12cqw;gap:2cqw;align-items:center;text-align:left}.scoreRow label{overflow-wrap:anywhere;font-weight:700;font-size:2cqw}.scoreRow input{width:100%;text-align:center;padding:.3em .35em;font-variant-numeric:tabular-nums}#finished .finishTitle{font-size:3.4cqw}.resultsTable{border-collapse:collapse;width:min(92cqw,100%);font-size:2.5cqw;font-variant-numeric:tabular-nums;table-layout:fixed}.resultsTable td,.resultsTable th{padding:.9cqh .55cqw;border-bottom:1px solid var(--line)}.resultsTable thead th{background:var(--surface);font-size:1.65cqw}.resultsTable th:nth-child(2){width:34%;text-align:left;overflow-wrap:anywhere}.resultsTable th:first-child{width:11%}.resultsTable strong,.resultsTable td:last-child{font-size:1.13em;font-weight:800}.resultsTable tr>:last-child{color:#ffd16e}.resultsTable tbody tr:first-child{background:#302638}
+.bananaTrio{display:flex;align-items:flex-end;justify-content:center;gap:.45cqw;max-width:100%}.bananaDance{display:block;width:auto;height:56cqh;object-fit:contain}.bananaSide{height:46cqh}.bananaLeft{transform:scaleX(-1)}
+#previewNav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px 8px 0 0;font:500 14px Manrope,Arial,sans-serif}#previewNav summary{cursor:pointer;padding:.5em .8em}#previewLinks{display:flex;flex-wrap:wrap;gap:.35em;padding:.35em .7em .7em}#previewLinks button{padding:.35em .65em}
 @media(max-aspect-ratio:4/5){body{align-items:center}#frame{min-height:0}}
+#newGame,#roundStart,#start{background:#87e398;border-color:#87e398;color:#14251a}
+.roundCover{display:block;width:auto;height:44cqh;max-width:84cqw;object-fit:contain;flex-shrink:0;border-radius:8px}
+#reshuffle{opacity:.24;font-family:Caveat,Manrope,Arial,sans-serif;font-size:1.8cqw;font-weight:600;line-height:1.05}
+.countChips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--scene)}
 </style></head>
-<body><div id="frame">
-<header><span class="brand">ШЛЯПА / 2026</span><nav><button id="home" class="quiet" hidden>На главную</button><button id="restart" class="quiet" hidden>Начать заново</button><button id="full" class="quiet" title="Полноэкранный режим">⛶</button></nav></header>
+<body><div id="frame"><div id="confetti" aria-hidden="true"></div>
+<header><span class="brand">ШЛЯПА ПРОЕКТНОГО</span><nav><button id="restart" class="quiet" hidden>Начать заново</button><button id="full" class="quiet" title="Полноэкранный режим">⛶</button></nav></header>
 <main>
-<section id="setup"><h1 class="setupTitle">ШЛЯПА</h1><p class="kicker">Настройка игры</p><div class="setupFields"><label>Количество команд<select id="count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><div class="nameGrid" id="names"></div></div><div class="actions setupActions"><button id="newGame">Начать игру</button><button id="resume" class="secondary" hidden>Продолжить игру</button></div><p class="note" id="storageNote">Названия команд сохраняются на этом устройстве.</p></section>
-<section id="round" hidden><p id="roundNumber" class="kicker"></p><div class="placeholder" id="roundPlaceholder">МЕМ · ЗАГЛУШКА</div><h1 class="roundTitle" id="roundTitle"></h1><p class="sub smallrule" id="roundRules"></p><p class="sub smallrule" id="reshuffle" hidden>Верните все карточки в шляпу и перемешайте.</p><div class="actions"><button id="roundStart" class="primary">Начать раунд</button></div></section>
+<section id="setup"><h1 class="setupTitle">ШЛЯПА ПРОЕКТНОГО</h1><p class="kicker">Настройка игры</p><div class="setupFields"><fieldset class="teamCount"><legend>Количество команд</legend><div class="countChips" id="count"><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button></div></fieldset><div class="nameGrid" id="names"></div></div><div class="actions setupActions"><button id="newGame">Начать игру</button><button id="resume" class="secondary" hidden>Продолжить игру</button></div></section>
+<section id="round" hidden><p id="roundNumber" class="kicker"></p><img class="roundCover" id="roundCover" src="round-orcs.webp" alt="Мем с орками"><h1 class="roundTitle" id="roundTitle"></h1><p class="sub smallrule" id="roundRules"></p><p class="sub smallrule" id="reshuffle" hidden>Верните все карточки в шляпу и перемешайте.</p><div class="actions"><button id="roundStart" class="primary">Начать раунд</button></div></section>
 <section id="ready" hidden><p id="readyRound" class="kicker"></p><p class="kicker">ВАШ ХОД</p><h1 id="readyTeam" class="readyTeam"></h1><h2>Готовы?</h2><div class="actions"><button id="start" class="primary">Старт</button></div></section>
-<section id="playing" hidden><p id="playRound" class="kicker"></p><h2 id="playTeam" class="timerTeam"></h2><div id="timer" class="timer" role="timer">01:00</div><div class="track" id="track"><span id="bar"></span></div><p class="paused" id="pauseLabel">&nbsp;</p><div class="actions"><button id="pause" class="secondary">Пауза</button><button id="emptyPlaying" class="secondary">Шляпа пуста</button></div></section>
+<section id="countdown" hidden aria-label="Обратный отсчёт"><div id="countdownNumber" class="timer countdownNumber" role="status"></div></section>
+<section id="playing" hidden><p id="playRound" class="kicker"></p><h2 id="playTeam" class="timerTeam"></h2><div id="timer" class="timer" role="timer">01:00</div><div class="track" id="track"><span id="bar"></span></div><p class="paused" id="pauseLabel">&nbsp;</p><div class="actions"><button id="pause" class="secondary"><span id="pauseIcon" class="pauseIcon" aria-hidden="true"></span><span id="pauseText">Пауза</span></button><button id="emptyPlaying" class="secondary">Шляпа пуста</button></div></section>
 <section id="all" hidden><p id="allRound" class="kicker"></p><p class="allLabel">ВРЕМЯ ВЫШЛО!</p><h1 class="allTitle">УГАДЫВАЮТ<br>ВСЕ!</h1><p class="sub">Доиграйте последнюю карточку.</p><div class="actions"><button id="nextTeam">Следующая команда</button><button id="emptyAll" class="secondary">Шляпа пуста · Следующий раунд</button></div></section>
-<section id="finished" hidden><div class="placeholder">ФИНАЛЬНЫЙ МЕМ · ЗАГЛУШКА</div><h1>ИГРА ОКОНЧЕНА!</h1><h2>Время подводить итоги</h2><p class="sub">Посчитайте карточки и объявите победителей.</p><div class="actions"><button id="again">Новая игра</button></div></section>
+<section id="scoring" hidden><p id="scoreRound" class="kicker"></p><h1>Считаем карточки</h1><p class="sub">Сколько карточек угадала каждая команда?</p><form id="scoreForm"><div id="scoreInputs" class="nameGrid"></div><div class="actions"><button id="submitScores" type="submit">Следующий раунд</button></div></form></section>
+<section id="reveal" hidden><h1>ИГРА ОКОНЧЕНА!</h1><div id="bananaTrio" class="bananaTrio" role="img" aria-label="Три танцующих банана"><img class="bananaDance bananaSide bananaLeft" data-dance="dancing-banana-left.webp" alt=""><img class="bananaDance" data-dance="dancing-banana.webp" alt=""><img class="bananaDance bananaSide" data-dance="dancing-banana-right.webp" alt=""></div><div class="actions"><button id="showResults" class="primary">Показать итоги</button></div></section>
+<section id="finished" hidden><h1 class="finishTitle">ИГРА ОКОНЧЕНА!</h1><table class="resultsTable" aria-label="Итоги игры"><thead><tr><th scope="col">Место</th><th scope="col">Команда</th><th scope="col">Раунд 1</th><th scope="col">Раунд 2</th><th scope="col">Раунд 3</th><th scope="col">Итого</th></tr></thead><tbody id="results"></tbody></table><p id="partialResults" class="sub" hidden>Тире отмечает раунд без записанных баллов.</p><div class="actions"><button id="again">Новая игра</button></div></section>
 </main></div>
+<details id="previewNav"><summary>Навигация по экранам</summary><div id="previewLinks">
+<button class="secondary" data-screen="setup">Настройка</button>
+<button class="secondary" data-screen="round" data-round="0">Раунд 1</button>
+<button class="secondary" data-screen="round" data-round="1">Раунд 2</button>
+<button class="secondary" data-screen="round" data-round="2">Раунд 3</button>
+<button class="secondary" data-screen="ready">Ваш ход</button>
+<button class="secondary" data-screen="countdown">Отсчёт</button>
+<button class="secondary" data-screen="running">Таймер</button>
+<button class="secondary" data-screen="paused">Пауза</button>
+<button class="secondary" data-screen="all">Угадывают все</button>
+<button class="secondary" data-screen="scoring">Подсчёт</button>
+<button class="secondary" data-screen="reveal">Банан</button>
+<button class="secondary" data-screen="finished">Итоги</button>
+<button id="exitPreview" hidden>Вернуться к игре</button>
+</div></details>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const TEAM_COLORS=["#ff8fc8","#77c9ff","#ffd16e","#87e398","#c0a3ff","#ff9c78"];
+const ROUND_COVERS=[
+ ["round-orcs.webp","Мем с орками"],
+ ["round-gestures.webp","Портрет в раме"],
+ ["round-notification.webp","Значок приложения с одним уведомлением"]
+];
 const TITLES=["Объясняем словами","Показываем жестами","Объясняем одним словом"];
 const RULES=["Не называйте загаданное слово и однокоренные слова. После каждого ответа передавайте ход следующему игроку.","Показывайте жестами. Нельзя говорить и издавать звуки.","Одна подсказка — одно слово. Нельзя называть загаданное или однокоренные слова."];
 const DURATION=60000, KEY="corporate-hat-v2", DRAFT="corporate-hat-v2-draft";
-const SECTIONS=["setup","round","ready","playing","all","finished"];
-function fresh(names){return {version:2,names:[...names],round:0,team:0,phase:"round",remaining:DURATION,deadline:0}}
+const MAX_SCORE=Math.floor(Number.MAX_SAFE_INTEGER/TITLES.length);
+const SECTIONS=["setup","round","ready","countdown","playing","all","scoring","reveal","finished"];
+function fresh(names){return {version:2,names:[...names],round:0,team:0,phase:"round",remaining:DURATION,deadline:0,scores:emptyScores(names.length)}}
+function emptyScores(count){return TITLES.map(()=>Array(count).fill(null))}
+function isScore(value){return Number.isSafeInteger(value)&&value>=0&&value<=MAX_SCORE}
 function left(s,now){return s.phase==="running"?Math.max(0,s.deadline-now):s.remaining}
 function transition(s,event,now=Date.now()){
  if(!s)return s;
@@ -34,48 +72,440 @@ function transition(s,event,now=Date.now()){
  case "pause":if(p==="running"){n.remaining=left(s,now);n.phase=n.remaining?"paused":"all";n.deadline=0}break;
  case "tick":if(p==="running"&&left(s,now)===0){n.remaining=0;n.deadline=0;n.phase="all"}break;
  case "next":if(p==="all"){n.team=(s.team+1)%s.names.length;n.phase="ready";n.remaining=DURATION;n.deadline=0}break;
- case "endRound":if(["running","paused","all"].includes(p)){n.remaining=DURATION;n.deadline=0;if(s.round===2){n.phase="finished"}else{n.round++;n.team=(s.team+1)%s.names.length;n.phase="round"}}break;
+ case "endRound":
+  if(["running","paused","all"].includes(p)){
+   n.remaining=DURATION;
+   n.deadline=0;
+   n.phase="scoring";
+  }
+  break;
+ case "saveScores":
+  if(p==="scoring"&&s.scores[s.round].every(isScore)){
+   if(s.round===TITLES.length-1)n.phase="reveal";
+   else{
+    n.round++;
+    n.team=(s.team+1)%s.names.length;
+    n.phase="round";
+   }
+  }
+  break;
+ case "showResults":if(p==="reveal")n.phase="finished";break;
  }
  return n;
 }
-function valid(s){return !!s&&s.version===2&&Array.isArray(s.names)&&s.names.length>=2&&s.names.length<=6&&s.names.every(n=>typeof n==="string"&&n.length<=60)&&Number.isInteger(s.team)&&s.team>=0&&s.team<s.names.length&&Number.isInteger(s.round)&&s.round>=0&&s.round<3&&["round","ready","running","paused","all","finished"].includes(s.phase)&&Number.isFinite(s.remaining)&&s.remaining>=0&&s.remaining<=DURATION&&Number.isFinite(s.deadline)}
-let storageOK=true;
-function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){storageOK=false;return null}}
-function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){storageOK=false}}
-let state=read(KEY);if(!valid(state))state=null;
+function valid(s){return !!s&&s.version===2&&Array.isArray(s.names)&&s.names.length>=2&&s.names.length<=6&&s.names.every(n=>typeof n==="string"&&n.length<=60)&&Number.isInteger(s.team)&&s.team>=0&&s.team<s.names.length&&Number.isInteger(s.round)&&s.round>=0&&s.round<3&&["round","ready","running","paused","all","scoring","reveal","finished"].includes(s.phase)&&Number.isFinite(s.remaining)&&s.remaining>=0&&s.remaining<=DURATION&&Number.isFinite(s.deadline)}
+function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+let state=read(KEY);
+if(!valid(state))state=null;
+if(state){
+ const stored=state.scores;
+ state.scores=emptyScores(state.names.length).map((round,index)=>round.map((_,team)=>{
+  const score=stored?.[index]?.[team];
+  return isScore(score)?score:null;
+ }));
+}
 let draft=read(DRAFT);if(!draft||!Array.isArray(draft.names)||!Number.isInteger(draft.count)||draft.count<2||draft.count>6)draft={count:state?state.names.length:4,names:state?[...state.names]:[]};
 let screen="setup",audio=null,lastSecond=61;
+let countdownDeadline=0;
+let previewing=false;
+let lastCountdownNumber=0;
 function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume().catch(()=>{})}catch(e){}}
 function beep(freq=880,len=.09,delay=0){if(!audio||audio.state!=="running")return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.17,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+len+.01)}
 function endSound(){beep(440,.48)}
 function save(){if(state)write(KEY,state)}
-function saveDraft(){write(DRAFT,draft);$("storageNote").textContent=storageOK?"Названия команд сохраняются на этом устройстве.":"Браузер блокирует сохранение. Не закрывайте страницу."}
-function fields(){const wrap=$("names");wrap.replaceChildren();for(let i=0;i<draft.count;i++){const label=document.createElement("label"),inp=document.createElement("input");label.append(document.createTextNode("Команда "+(i+1)));inp.type="text";inp.maxLength=60;inp.placeholder="Название команды "+(i+1);inp.value=typeof draft.names[i]==="string"?draft.names[i]:"";inp.oninput=()=>{draft.names[i]=inp.value;saveDraft()};label.append(inp);wrap.append(label)}}
-function showSetup(){screen="setup";SECTIONS.forEach(id=>$(id).hidden=id!=="setup");$("home").hidden=true;$("restart").hidden=true;$("count").value=String(draft.count);fields();$("resume").hidden=!state||state.phase==="finished";saveDraft()}
+function saveDraft(){write(DRAFT,draft)}
+const TEAM_NAMES=[
+ "Эффективный процесс дебилов",
+ "Бюро сотрудников-говноедов",
+ "Архитектура коллективного долбоебизма",
+ "Клиентский сервис похуистов",
+ "Конструкторское бюро пиздеца",
+ "Сервис мудацких решений",
+ "Клиентский опыт охуевания",
+ "Бюро эффективных проёбов",
+ "Процесс согласования хуйни",
+ "Сотрудники особого долбоебизма",
+ "Архитекторы производственного пиздеца",
+ "Сервис обосранных дедлайнов",
+ "Конструкторы согласованной херни",
+ "Бюро клиентского ахуя",
+ "Эффективность штатных дебилов",
+ "Клиенты заебали",
+ "Архитектура системного распиздяйства",
+ "Сотрудники проебали ТЗ",
+ "Бюро добровольных говноедов",
+ "Сервис хуёвых идей",
+ "Дебилы клиентского сервиса",
+ "Сервис охуительных отмазок",
+ "Бюро проёбанных смет",
+ "Архитектура ебанутых решений",
+ "Конструкторы штатных костылей",
+ "Клиентский опыт заёбывания",
+ "Эффективность по пизде",
+ "Процесс планового распиздяйства",
+ "Сотрудники производственного ахуя",
+ "Конструкторское бюро срача",
+ "Бюро опытных мудаков",
+ "Сервис бесконечной хуйни",
+ "Архитекторы штатного бардака",
+ "Клиентский пиздец онлайн",
+ "Сотрудники хуйни наворотили",
+ "Эффективные долбоёбы месяца",
+ "Клиентский сервис нахуй",
+ "Бюро проёбов года",
+ "Бюро долбоёбанных инициатив",
+ "Опытные конструкторы говна",
+ "Процесс ебли мозга",
+ "Клиентский сервис заебался",
+ "Опытные говноеды проекта",
+ "Сотрудники коллективно охуели",
+ "Конструкторы срочной хуйни",
+ "Архитектура проёбанного релиза",
+ "Бюро ахуительных согласований",
+ "Клиентский сервис обосрался",
+ "Эффективность отделом проебали",
+ "Дебилы с допуском",
+ "Легендарные мопсы",
+ "Открытие проёбанного счёта",
+ "Открытие охуительного счёта",
+ "Открытие левого счёта",
+ "Открытие ебанутого счёта",
+ "Открытие секретного счёта",
+ "Открытие беспонтового счёта"
+];
+function normalizeName(text){
+ return (String(text??"").toLowerCase().replaceAll("ё","е").match(/\p{L}+/gu)??[]).join(" ");
+}
+function randomTeamName(){
+ const used=new Set(Array.isArray(draft.usedTeamNames)?draft.usedTeamNames.filter(name=>TEAM_NAMES.includes(name)):[]);
+ if(used.size===TEAM_NAMES.length)used.clear();
+ const visible=draft.names.slice(0,draft.count).map(normalizeName);
+ const words=new Set(visible.flatMap(name=>name.split(" ")));
+ const available=TEAM_NAMES.filter(name=>!used.has(name)&&!visible.includes(normalizeName(name)));
+ const distinct=available.filter(name=>normalizeName(name).split(" ").every(word=>!words.has(word)));
+ const pool=distinct.length?distinct:available;
+ if(!pool.length)return null;
+ const name=pool[Math.floor(Math.random()*pool.length)];
+ used.add(name);
+ draft.usedTeamNames=[...used];
+ return name;
+}
+function fields(){
+ const wrap=$("names");
+ while(wrap.children.length>draft.count)wrap.lastElementChild.remove();
+ for(let i=wrap.children.length;i<draft.count;i++){
+  const input=document.createElement("input");
+  input.type="text";
+  input.maxLength=60;
+  input.placeholder="Название команды "+(i+1);
+  input.setAttribute("aria-label",input.placeholder);
+  input.value=typeof draft.names[i]==="string"?draft.names[i]:"";
+  input.oninput=()=>{draft.names[i]=input.value;saveDraft()};
+  const shuffle=document.createElement("button");
+  shuffle.type="button";
+  shuffle.className="secondary";
+  shuffle.textContent="🎲";
+  shuffle.title="Случайное название";
+  shuffle.setAttribute("aria-label","Случайное название для команды "+(i+1));
+  shuffle.onclick=()=>{
+   const name=randomTeamName();
+   if(!name){
+    alert("Оставшиеся варианты уже есть на экране. Измените одно из названий и попробуйте ещё раз.");
+    return;
+   }
+   input.value=name;
+   input.oninput();
+  };
+  const row=document.createElement("div");
+  row.className="nameRow";
+  row.append(input,shuffle);
+  wrap.append(row);
+ }
+}
+function selectCount(count){
+ draft.count=count;
+ for(const chip of $("count").children)chip.setAttribute("aria-pressed",Number(chip.textContent)===count);
+ fields();
+ saveDraft();
+}
+function showSetup(){
+ screen="setup";
+ setBananaDance(false);
+ $("confetti").replaceChildren();
+ SECTIONS.forEach(id=>$(id).hidden=id!=="setup");
+ $("restart").hidden=true;
+ selectCount(draft.count);
+ $("resume").hidden=!state||state.phase==="finished"&&!state.scores.some(round=>round.some(isScore));
+ $("resume").textContent=state?.phase==="finished"?"Результаты прошлой игры":"Продолжить игру";
+}
+function updateCountdown(){
+ const number=Math.ceil((countdownDeadline-performance.now())/1000);
+ if(number<=0){
+  countdownDeadline=0;
+  act("start");
+ }else if(number!==lastCountdownNumber){
+  lastCountdownNumber=number;
+  $("countdownNumber").textContent=number;
+  beep();
+ }
+}
+function startCountdown(){
+ if(state?.phase!=="ready"||countdownDeadline)return;
+ unlock();
+ countdownDeadline=performance.now()+3000;
+ lastCountdownNumber=0;
+ render();
+ updateCountdown();
+}
+function renderScoreForm(s){
+ $("scoreRound").textContent="РАУНД "+(s.round+1)+" ИЗ "+TITLES.length;
+ $("submitScores").textContent=s.round===TITLES.length-1?"Завершить игру":"Следующий раунд";
+ const rows=s.names.map((name,team)=>{
+  const row=document.createElement("div");
+  row.className="scoreRow";
+  const label=document.createElement("label");
+  const input=document.createElement("input");
+  input.id="scoreTeam"+team;
+  input.type="number";
+  input.inputMode="numeric";
+  input.min=0;
+  input.max=MAX_SCORE;
+  input.step=1;
+  input.required=true;
+  input.value=s.scores[s.round][team]??"";
+  label.htmlFor=input.id;
+  label.textContent=name;
+  label.style.color=TEAM_COLORS[team];
+  input.oninput=()=>{
+   s.scores[s.round][team]=isScore(input.valueAsNumber)?input.valueAsNumber:null;
+   save();
+  };
+  row.append(label,input);
+  return row;
+ });
+ $("scoreInputs").replaceChildren(...rows);
+}
+function standings(s){
+ const teams=s.names.map((name,team)=>{
+  const rounds=s.scores.map(scores=>scores[team]);
+  return {name,team,rounds,total:rounds.reduce((sum,score)=>sum+(score??0),0)};
+ }).sort((a,b)=>b.total-a.total);
+ let rank=0;
+ return teams.map((entry,index)=>{
+  if(index===0||entry.total!==teams[index-1].total)rank=index+1;
+  return {...entry,rank};
+ });
+}
+function renderResults(s){
+ const roundHighs=s.scores.map(scores=>Math.max(...scores.filter(isScore)));
+ const rows=standings(s).map(({rank,name,team,rounds,total})=>{
+  const row=document.createElement("tr");
+  [rank,name,...rounds,total].forEach((value,column)=>{
+   const cell=document.createElement(column===1?"th":"td");
+   if(column===1){
+    cell.scope="row";
+    cell.style.color=TEAM_COLORS[team];
+   }
+   const round=column-2;
+   if(round>=0&&round<rounds.length&&value===roundHighs[round]){
+    const highlight=document.createElement("strong");
+    highlight.textContent=value;
+    cell.append(highlight);
+   }else{
+    cell.textContent=value??"—";
+   }
+   row.append(cell);
+  });
+  return row;
+ });
+ $("results").replaceChildren(...rows);
+ $("partialResults").hidden=s.scores.every(round=>round.every(isScore));
+}
+function setBananaDance(visible){
+ const still=visible&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ for(const banana of $("bananaTrio").children){
+  if(visible){
+   const source=still?"dancing-banana-still.webp":banana.dataset.dance;
+   if(banana.getAttribute("src")!==source)banana.src=source;
+  }else if(banana.hasAttribute("src"))banana.removeAttribute("src");
+ }
+}
 function render(){
  if(screen==="setup"||!state)return;
- const s=state,p=s.phase,id=["running","paused"].includes(p)?"playing":p;
- SECTIONS.forEach(x=>$(x).hidden=x!==id);$("home").hidden=false;$("restart").hidden=false;
+ const s=state,p=s.phase,id=countdownDeadline?"countdown":["running","paused"].includes(p)?"playing":p;
+ SECTIONS.forEach(x=>$(x).hidden=x!==id);$("restart").hidden=false;
+ if(id==="scoring")renderScoreForm(s);
+ setBananaDance(id==="reveal");
+ if(id==="finished")renderResults(s);
  const roundLabel="РАУНД "+(s.round+1)+" ИЗ 3 · "+TITLES[s.round];
- $("roundNumber").textContent="РАУНД "+(s.round+1)+" ИЗ 3";$("roundTitle").textContent=TITLES[s.round];$("roundRules").textContent=RULES[s.round];$("reshuffle").hidden=s.round===0;$("roundPlaceholder").textContent="МЕМ РАУНДА "+(s.round+1)+" · ЗАГЛУШКА";
+ $("roundNumber").textContent="РАУНД "+(s.round+1)+" ИЗ 3";$("roundTitle").textContent=TITLES[s.round];$("roundRules").textContent=RULES[s.round];$("reshuffle").hidden=s.round===0;if(id==="round"){
+  const [src,alt]=ROUND_COVERS[s.round];
+  const cover=$("roundCover");
+  if(cover.getAttribute("src")!==src)cover.src=src;
+  cover.alt=alt;
+ }
  ["readyRound","playRound","allRound"].forEach(x=>$(x).textContent=roundLabel);
- ["readyTeam","playTeam"].forEach(x=>{$(x).textContent=s.names[s.team];$(x).classList.toggle("long",s.names[s.team].length>28)});
- $("emptyAll").textContent=s.round===2?"Шляпа пуста · Завершить игру":"Шляпа пуста · Следующий раунд";
- $("emptyPlaying").textContent=s.round===2?"Шляпа пуста · Завершить игру":"Шляпа пуста";
- if(id==="playing"){const ms=left(s,Date.now()),seconds=Math.ceil(ms/1000);$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("bar").style.width=(ms/DURATION*100)+"%";const warning=p==="running"&&seconds<=5;$("timer").classList.toggle("warning",warning);$("track").classList.toggle("warningTrack",warning);$("pause").textContent=p==="paused"?"Продолжить":"Пауза";$("pauseLabel").textContent=p==="paused"?"ПАУЗА":" "}
+ for(const id of ["readyTeam","playTeam"]){
+  const label=$(id);
+  label.textContent=s.names[s.team];
+  label.style.color=TEAM_COLORS[s.team];
+  label.classList.toggle("long",s.names[s.team].length>28);
+ }
+ $("emptyAll").textContent="Шляпа пуста · Посчитать баллы";
+ if(id==="playing"){const ms=left(s,Date.now()),seconds=Math.ceil(ms/1000);$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("bar").style.width=(ms/DURATION*100)+"%";const warning=p==="running"&&seconds<=10;$("timer").classList.toggle("warning",warning);$("track").classList.toggle("warningTrack",warning);$("pauseText").textContent=p==="paused"?"Продолжить":"Пауза";$("pauseIcon").className=p==="paused"?"playIcon":"pauseIcon";$("pauseLabel").textContent=p==="paused"?"ПАУЗА":" "}
 }
 function showGame(){screen="game";render();save()}
-function act(event){if(!state||screen==="setup")return;const prev=state.phase;state=transition(state,event);if(event==="start"&&state.phase==="running"){unlock();lastSecond=Math.ceil(state.remaining/1000)+1}if(prev!==state.phase&&state.phase==="all")endSound();showGame()}
-function endRound(){if(!state||!["running","paused","all"].includes(state.phase))return;const wasRunning=state.phase==="running";if(wasRunning)act("pause");const ok=confirm(state.round===2?"Все карточки разыграны? Завершить игру?":"Шляпа пуста? Перейти к следующему раунду?");if(ok)act("endRound");else if(wasRunning&&state.phase==="paused")act("start")}
-$("count").onchange=()=>{draft.count=Number($("count").value);fields();saveDraft()};
+async function playFanfare(){
+ unlock();
+ if(!audio)return;
+ if(audio.state==="suspended"){
+  try{await audio.resume()}catch(e){return}
+ }
+ if(audio.state!=="running")return;
+ const start=audio.currentTime;
+ const melody=[
+  [523.25,0,.14],[659.25,.14,.14],[783.99,.28,.16],
+  [1046.5,.49,.75],[783.99,.49,.65],[659.25,.49,.65],[523.25,.49,.65]
+ ];
+ for(const [frequency,offset,duration] of melody){
+  const tone=audio.createOscillator();
+  const gain=audio.createGain();
+  const time=start+offset;
+  tone.type="triangle";
+  tone.frequency.value=frequency;
+  gain.gain.setValueAtTime(.0001,time);
+  gain.gain.exponentialRampToValueAtTime(offset===.49?.055:.13,time+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+  tone.connect(gain);
+  gain.connect(audio.destination);
+  tone.start(time);
+  tone.stop(time+duration+.01);
+ }
+}
+function celebrateFinish(){
+ playFanfare();
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const layer=$("confetti");
+ const height=layer.clientHeight;
+ const width=layer.clientWidth;
+ const particles=[];
+ for(let i=0;i<164;i++){
+  const piece=document.createElement("span");
+  piece.className="confettiPiece";
+  const direction=i%2===0?1:-1;
+  piece.style.left=direction===1?"1%":"98%";
+  piece.style.backgroundColor=TEAM_COLORS[Math.floor(Math.random()*TEAM_COLORS.length)];
+  piece.style.borderRadius=i%3===0?"50%":"1px";
+  const drift=direction*width*(.08+Math.random()*.92);
+  const rise=height*(.45+Math.random()*.72);
+  const spin=direction*(320+Math.random()*580);
+  const path=[
+   {transform:"translateY(12px)",opacity:0},
+   {transform:`translate(${drift*.14}px,${-rise*.45}px) rotate(${spin*.12}deg)`,opacity:1,offset:.12},
+   {transform:`translate(${drift*.62}px,${-rise}px) rotate(${spin*.48}deg)`,opacity:1,offset:.4},
+   {transform:`translate(${drift*.84}px,${-rise*.76}px) rotate(${spin*.74}deg)`,opacity:1,offset:.7},
+   {transform:`translate(${drift}px,30px) rotate(${spin}deg)`,opacity:0}
+  ];
+  particles.push({piece,path});
+ }
+ layer.replaceChildren(...particles.map(({piece})=>piece));
+ for(const {piece,path} of particles){
+  const animation=piece.animate(path,{duration:2200+Math.random()*1000,delay:Math.random()*340,fill:"backwards"});
+  animation.onfinish=()=>piece.remove();
+ }
+}
+function act(event){
+ if(!state||screen==="setup")return;
+ const prev=state.phase;
+ state=transition(state,event);
+ if(event==="start"&&state.phase==="running"){
+  unlock();
+  lastSecond=Math.ceil(state.remaining/1000)+1;
+ }
+ if(prev!==state.phase&&state.phase==="all")endSound();
+ showGame();
+ if(prev!==state.phase&&state.phase==="finished")celebrateFinish();
+}
+function endRound(){if(!state||!["running","paused","all"].includes(state.phase))return;const wasRunning=state.phase==="running";if(wasRunning)act("pause");const ok=confirm("Шляпа пуста? Перейти к подсчёту карточек?");if(ok)act("endRound");else if(wasRunning&&state.phase==="paused")act("start")}
+$("scoreForm").onsubmit=event=>{
+ event.preventDefault();
+ if(state?.phase!=="scoring")return;
+ state.scores[state.round]=state.names.map((_,team)=>$("scoreTeam"+team).valueAsNumber);
+ act("saveScores");
+};
+for(const chip of $("count").children)chip.onclick=()=>selectCount(Number(chip.textContent));
 $("newGame").onclick=()=>{if(state&&state.phase!=="finished"&&!confirm("Начать новую игру? Текущая игра будет заменена."))return;unlock();const names=Array.from({length:draft.count},(_,i)=>(draft.names[i]||"").trim()||"Команда "+(i+1));draft.names.splice(0,draft.count,...names);saveDraft();state=fresh(names);showGame()};
 $("resume").onclick=()=>{unlock();if(state.phase==="running")state=transition(state,"pause");showGame()};
-$("roundStart").onclick=()=>act("roundStart");$("start").onclick=()=>act("start");$("pause").onclick=()=>act(state.phase==="running"?"pause":"start");$("nextTeam").onclick=()=>act("next");$("emptyPlaying").onclick=endRound;$("emptyAll").onclick=endRound;
-$("home").onclick=()=>{if(state.phase==="running")act("pause");showSetup()};
-$("restart").onclick=()=>{if(state.phase==="running")act("pause");if(confirm("Начать игру заново с теми же командами?")){state=fresh(state.names);showGame()}};
+$("roundStart").onclick=()=>act("roundStart");$("start").onclick=startCountdown;$("pause").onclick=()=>act(state.phase==="running"?"pause":"start");$("nextTeam").onclick=()=>act("next");$("emptyPlaying").onclick=endRound;$("emptyAll").onclick=endRound;
+$("restart").onclick=()=>{
+ if(!confirm("Сбросить текущую игру и вернуться к настройкам?"))return;
+ countdownDeadline=0;
+ $("confetti").replaceChildren();
+ draft.count=state.names.length;
+ draft.names.splice(0,draft.count,...state.names);
+ state=null;
+ write(KEY,null);
+ $("names").replaceChildren();
+ showSetup();
+};
+$("showResults").onclick=()=>act("showResults");
 $("again").onclick=showSetup;
 $("full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})};
-setInterval(()=>{if(screen!=="game"||!state||state.phase!=="running")return;const ms=left(state,Date.now()),sec=Math.ceil(ms/1000);if(!ms){act("tick");return}if(sec!==lastSecond){lastSecond=sec;if(sec<=5)beep(1000,.1)}render()},80);
-document.addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;if(e.code==="KeyF"){e.preventDefault();$("full").click()}else if(e.code==="Space"&&screen==="game"){const target={round:"roundStart",ready:"start",running:"pause",paused:"pause"}[state.phase];if(target){e.preventDefault();$(target).click()}}});
+setInterval(()=>{if(previewing||screen!=="game"||!state)return;if(countdownDeadline){updateCountdown();return}if(state.phase!=="running")return;const ms=left(state,Date.now()),sec=Math.ceil(ms/1000);if(!ms){act("tick");return}if(sec!==lastSecond){lastSecond=sec;if(sec<=5)beep(1000,.1)}render()},80);
+document.addEventListener("keydown",e=>{if(previewing||e.repeat||e.ctrlKey||e.altKey||e.metaKey||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;if(e.code==="KeyF"){e.preventDefault();$("full").click()}else if(e.code==="Space"&&screen==="game"){const target={round:"roundStart",ready:"start",running:"pause",paused:"pause"}[state.phase];if(target){e.preventDefault();$(target).click()}}});
+function previewScreen(phase,round){
+ const active={state,screen,countdownDeadline};
+ previewing=true;
+ $("exitPreview").hidden=false;
+ $("frame").inert=true;
+ $("previewNav").open=false;
+ countdownDeadline=0;
+ if(phase==="setup"){
+  SECTIONS.forEach(id=>$(id).hidden=id!=="setup");
+  setBananaDance(false);
+  $("restart").hidden=true;
+ }else{
+  const names=active.state?.names??Array.from({length:draft.count},(_,i)=>
+   (draft.names[i]||"").trim()||"Команда "+(i+1));
+  state=fresh(names);
+  state.round=round;
+  state.phase=phase;
+  state.deadline=Date.now()+DURATION;
+  if(phase==="finished"){
+   state.scores=active.state?.phase==="finished"?active.state.scores:
+    state.scores.map((scores,index)=>scores.map((_,team)=>Math.max(0,8+index-team)));
+  }
+  if(phase==="countdown"){
+   countdownDeadline=performance.now()+3000;
+   $("countdownNumber").textContent=3;
+  }
+  screen="game";
+  render();
+ }
+ state=active.state;
+ screen=active.screen;
+ countdownDeadline=active.countdownDeadline;
+ $("previewNav").querySelector("summary").focus();
+}
+$("previewLinks").onclick=event=>{
+ const button=event.target.closest("[data-screen]");
+ if(button)previewScreen(button.dataset.screen,Number(button.dataset.round??state?.round??0));
+};
+$("exitPreview").onclick=()=>{
+ previewing=false;
+ $("frame").inert=false;
+ $("exitPreview").hidden=true;
+ $("previewNav").open=false;
+ if(screen==="setup")showSetup();
+ else{
+  render();
+  if(countdownDeadline){
+   lastCountdownNumber=0;
+   updateCountdown();
+  }
+ }
+ $("previewNav").querySelector("summary").focus();
+};
 showSetup();
 </script></body></html>
