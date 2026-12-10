@@ -15,13 +15,16 @@ header{height:9%;flex-shrink:0;display:flex;align-items:center;justify-content:s
 .roundCover{display:block;width:auto;height:44cqh;max-width:84cqw;object-fit:contain;flex-shrink:0;border-radius:8px}
 #reshuffle{opacity:.24;font-family:Caveat,Manrope,Arial,sans-serif;font-size:1.8cqw;font-weight:600;line-height:1.05}
 .countChips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--scene)}
-.setupBrand{display:flex;align-items:center;justify-content:center;gap:1.55cqw}
-.platypusLogo{display:block;flex:0 0 7cqw;aspect-ratio:1;border-radius:50%;background:#492180 url("platypus-card-back.webp") 60.5% 42% / 500% auto no-repeat;box-shadow:0 0 0 .16cqw #bca5ff}
+.setupBrand{display:flex;align-items:center;justify-content:center;gap:1.7cqw;max-width:100%}
+.setupWordmark{text-align:left;min-width:0}
+.setupWordmark .setupTitle{font-size:4.65cqw;line-height:1.02;letter-spacing:-.025em}
+.setupSubtitle{margin-top:.65cqh;color:#87e398;font-size:1.45cqw;font-weight:800;letter-spacing:.08em}
+.platypusLogo{display:block;flex:0 0 8cqw;aspect-ratio:1;border-radius:24%;background:#492180 url("platypus-card-back.webp") 60.5% 42% / 500% auto no-repeat;box-shadow:0 0 0 .16cqw #bca5ff}
 </style></head>
 <body><div id="frame"><div id="confetti" aria-hidden="true"></div>
 <header><span class="brand">ШЛЯПА ПРОЕКТНОГО</span><nav><button id="restart" class="quiet" hidden>Начать заново</button><button id="full" class="quiet" title="Полноэкранный режим">⛶</button></nav></header>
 <main>
-<section id="setup"><div class="setupBrand"><span class="platypusLogo" aria-hidden="true"></span><h1 class="setupTitle">ШЛЯПА ПРОЕКТНОГО</h1></div><p class="kicker">Настройка игры</p><div class="setupFields"><fieldset class="teamCount"><legend>Количество команд</legend><div class="countChips" id="count"><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button></div></fieldset><div class="nameGrid" id="names"></div></div><div class="actions setupActions"><button id="newGame">Начать игру</button><button id="resume" class="secondary" hidden>Продолжить игру</button></div></section>
+<section id="setup"><div class="setupBrand"><span class="platypusLogo" aria-hidden="true"></span><div class="setupWordmark"><h1 class="setupTitle">ШЛЯПА ПРОЕКТНОГО</h1><p class="setupSubtitle">НОВОГОДНЯЯ ИГРА</p></div></div><div class="setupFields"><fieldset class="teamCount"><legend>Количество команд</legend><div class="countChips" id="count"><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button></div></fieldset><div class="nameGrid" id="names"></div></div><div class="actions setupActions"><button id="newGame">Начать игру</button><button id="resume" class="secondary" hidden>Продолжить игру</button></div></section>
 <section id="round" hidden><p id="roundNumber" class="kicker"></p><img class="roundCover" id="roundCover" src="round-orcs.webp" alt="Мем с орками"><h1 class="roundTitle" id="roundTitle"></h1><p class="sub smallrule" id="roundRules"></p><p class="sub smallrule" id="reshuffle" hidden>Верните все карточки в шляпу и перемешайте.</p><div class="actions"><button id="roundStart" class="primary">Начать раунд</button></div></section>
 <section id="ready" hidden><p id="readyRound" class="kicker"></p><p class="kicker">ВАШ ХОД</p><h1 id="readyTeam" class="readyTeam"></h1><h2>Готовы?</h2><div class="actions"><button id="start" class="primary">Старт</button></div></section>
 <section id="countdown" hidden aria-label="Обратный отсчёт"><div id="countdownNumber" class="timer countdownNumber" role="status"></div></section>
